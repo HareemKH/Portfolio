@@ -1,1204 +1,393 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hareem Khan | Cybersecurity Architect</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #00f0ff;
-            --primary-dark: #00a8ff;
-            --dark: #0a192f;
-            --light: #ccd6f6;
-            --gray: #8892b0;
-            --light-gray: #233554;
-            --accent: #ff2d75;
-            --terminal: #0c0e1c;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: var(--dark);
-            color: var(--light);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Cyberpunk Terminal Loader */
-        .loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--terminal);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            font-family: 'Courier New', monospace;
-        }
-
-        .terminal-header {
-            color: var(--primary);
-            margin-bottom: 2rem;
-            text-align: center;
-        }
-
-        .terminal-loader {
-            border: 2px solid var(--primary);
-            width: 300px;
-            height: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .terminal-progress {
-            height: 100%;
-            width: 0;
-            background: var(--primary);
-            animation: load 2.5s forwards;
-        }
-
-        .terminal-text {
-            color: var(--light);
-            margin-top: 1rem;
-            text-align: center;
-            font-size: 0.9rem;
-        }
-
-        @keyframes load {
-            0% { width: 0; }
-            100% { width: 100%; }
-        }
-
-        /* Matrix Rain Background */
-        .matrix-rain {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.1;
-            pointer-events: none;
-        }
-
-        /* Main Layout */
-        .container {
-            display: grid;
-            grid-template-columns: 80px 1fr;
-            min-height: 100vh;
-        }
-
-        /* Cyberpunk Navigation */
-        .cyber-nav {
-            background: rgba(10, 25, 47, 0.9);
-            backdrop-filter: blur(5px);
-            border-right: 1px solid rgba(0, 240, 255, 0.1);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 2rem 0;
-            position: relative;
-            z-index: 10;
-        }
-
-        .nav-links {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-top: 3rem;
-        }
-
-        .nav-link {
-            position: relative;
-            margin: 1.5rem 0;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .nav-link i {
-            font-size: 1.2rem;
-            color: var(--gray);
-            transition: all 0.3s ease;
-        }
-
-        .nav-link.active i,
-        .nav-link:hover i {
-            color: var(--primary);
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            left: -10px;
-            height: 0;
-            width: 3px;
-            background: var(--primary);
-            transition: all 0.3s ease;
-        }
-
-        .nav-link.active::after,
-        .nav-link:hover::after {
-            height: 100%;
-        }
-
-        .nav-tooltip {
-            position: absolute;
-            left: 60px;
-            background: var(--primary-dark);
-            color: var(--dark);
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-        }
-
-        .nav-link:hover .nav-tooltip {
-            opacity: 1;
-            left: 50px;
-        }
-
-        /* Main Content */
-        .main-content {
-            padding: 4rem;
-            position: relative;
-        }
-
-        section {
-            min-height: 100vh;
-            padding: 2rem 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.6s ease;
-        }
-
-        section.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-number {
-            color: var(--primary);
-            font-family: 'Courier New', monospace;
-            font-size: 1.2rem;
-            margin-right: 1rem;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            color: var(--light);
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 300px;
-            height: 1px;
-            background: var(--light-gray);
-            margin-top: 0.5rem;
-        }
-
-        /* Hero Section */
-        #hero {
-            justify-content: center;
-        }
-
-        .hero-content {
-            max-width: 800px;
-        }
-
-        .hero-subtitle {
-            color: var(--primary);
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-            font-family: 'Courier New', monospace;
-        }
-
-        .hero-title {
-            font-size: 4.5rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
-            background: linear-gradient(90deg, var(--light), var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-description {
-            color: var(--gray);
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin-bottom: 2rem;
-        }
-
-        .cyber-button {
-            display: inline-block;
-            padding: 1rem 2rem;
-            background: transparent;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-            font-size: 1rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cyber-button:hover {
-            background: rgba(0, 240, 255, 0.1);
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
-        }
-
-        .cyber-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.2), transparent);
-            transition: all 0.5s ease;
-        }
-
-        .cyber-button:hover::before {
-            left: 100%;
-        }
-
-        /* About Section */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 3fr 2fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-text {
-            color: var(--gray);
-        }
-
-        .about-text p {
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-
-        .skills-list {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .skill-item {
-            display: flex;
-            align-items: center;
-            font-size: 0.9rem;
-        }
-
-        .skill-item::before {
-            content: '▹';
-            color: var(--primary);
-            margin-right: 0.5rem;
-        }
-
-        .terminal-window {
-            background: var(--terminal);
-            border: 1px solid var(--primary);
-            border-radius: 8px;
-            padding: 1.5rem;
-            font-family: 'Courier New', monospace;
-            height: 300px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .terminal-header-bar {
-            display: flex;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-
-        .terminal-dots {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .terminal-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
-        .terminal-dot.red {
-            background: #ff5f56;
-        }
-
-        .terminal-dot.yellow {
-            background: #ffbd2e;
-        }
-
-        .terminal-dot.green {
-            background: #27c93f;
-        }
-
-        .terminal-title {
-            margin-left: 1rem;
-            color: var(--gray);
-            font-size: 0.8rem;
-        }
-
-        .terminal-content {
-            color: var(--light);
-            font-size: 0.9rem;
-            line-height: 1.6;
-            height: calc(100% - 40px);
-            overflow-y: auto;
-        }
-
-        .terminal-line {
-            margin-bottom: 0.5rem;
-        }
-
-        .terminal-prompt {
-            color: var(--primary);
-        }
-
-        .terminal-command {
-            color: var(--light);
-        }
-
-        .terminal-output {
-            color: var(--gray);
-        }
-
-        /* Experience Section */
-        .experience-tabs {
-            display: flex;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid var(--light-gray);
-        }
-
-        .tab-button {
-            padding: 0.75rem 1.5rem;
-            background: transparent;
-            border: none;
-            color: var(--gray);
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1rem;
-            cursor: pointer;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .tab-button.active {
-            color: var(--primary);
-        }
-
-        .tab-button::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: var(--primary);
-            transform: scaleX(0);
-            transition: all 0.3s ease;
-        }
-
-        .tab-button.active::after {
-            transform: scaleX(1);
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .job-title {
-            font-size: 1.5rem;
-            color: var(--light);
-            margin-bottom: 0.5rem;
-        }
-
-        .job-company {
-            color: var(--primary);
-            margin-bottom: 1rem;
-            display: inline-block;
-        }
-
-        .job-date {
-            color: var(--gray);
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .job-description {
-            color: var(--gray);
-            line-height: 1.8;
-        }
-
-        .job-description ul {
-            list-style-position: inside;
-            margin-top: 1rem;
-        }
-
-        .job-description li {
-            margin-bottom: 0.5rem;
-            position: relative;
-            padding-left: 1.5rem;
-        }
-
-        .job-description li::before {
-            content: '▹';
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: rgba(35, 53, 84, 0.3);
-            border-radius: 8px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(0, 240, 255, 0.1);
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 240, 255, 0.1);
-            border-color: rgba(0, 240, 255, 0.3);
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), transparent);
-            opacity: 0;
-            transition: all 0.3s ease;
-        }
-
-        .project-card:hover::before {
-            opacity: 1;
-        }
-
-        .project-featured {
-            position: absolute;
-            top: 0;
-            right: 0;
-            background: var(--primary-dark);
-            color: var(--dark);
-            padding: 0.25rem 0.75rem;
-            font-size: 0.8rem;
-            font-weight: 600;
-            border-bottom-left-radius: 4px;
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .project-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .project-link {
-            color: var(--gray);
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-        }
-
-        .project-link:hover {
-            color: var(--primary);
-        }
-
-        .project-title {
-            font-size: 1.5rem;
-            color: var(--light);
-            margin-bottom: 0.5rem;
-        }
-
-        .project-description {
-            color: var(--gray);
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-top: 1.5rem;
-        }
-
-        .tech-item {
-            color: var(--primary);
-            font-size: 0.8rem;
-            font-family: 'Courier New', monospace;
-        }
-
-        /* Contact Section */
-        .contact-content {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact-title {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .contact-description {
-            color: var(--gray);
-            margin-bottom: 3rem;
-            line-height: 1.8;
-        }
-
-        .contact-email {
-            display: inline-block;
-            color: var(--primary);
-            font-size: 1.2rem;
-            margin-bottom: 3rem;
-            text-decoration: none;
-            position: relative;
-        }
-
-        .contact-email::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: var(--primary);
-            transform: scaleX(0);
-            transform-origin: right;
-            transition: transform 0.3s ease;
-        }
-
-        .contact-email:hover::after {
-            transform: scaleX(1);
-            transform-origin: left;
-        }
-
-        /* Cyberpunk Footer */
-        .cyber-footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .footer-link {
-            color: var(--gray);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .footer-link:hover {
-            color: var(--primary);
-        }
-
-        .footer-credit {
-            margin-top: 1rem;
-        }
-
-        .highlight {
-            color: var(--primary);
-        }
-
-        /* Animations */
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .floating {
-            animation: float 6s ease-in-out infinite;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
-
-            .cyber-nav {
-                flex-direction: row;
-                justify-content: center;
-                padding: 1rem;
-                border-right: none;
-                border-bottom: 1px solid rgba(0, 240, 255, 0.1);
-            }
-
-            .nav-links {
-                flex-direction: row;
-                margin-top: 0;
-                gap: 1.5rem;
-            }
-
-            .nav-link::after {
-                left: 0;
-                top: -10px;
-                width: 100%;
-                height: 3px;
-            }
-
-            .nav-link:hover::after {
-                left: 0;
-                top: -10px;
-                width: 100%;
-            }
-
-            .nav-tooltip {
-                display: none;
-            }
-
-            .main-content {
-                padding: 2rem;
-            }
-
-            .hero-title {
-                font-size: 3.5rem;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2.5rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .experience-tabs {
-                overflow-x: auto;
-                white-space: nowrap;
-                padding-bottom: 10px;
-            }
-
-            .tab-button {
-                padding: 0.5rem 1rem;
-                font-size: 0.9rem;
-            }
-
-
-
-            .project-card * {
-  text-decoration: none !important;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f2ed">
+<meta name="description" content="Hareem Khan — Information Security, GRC and Cybersecurity.">
+<title>Hareem Khan — Information Security</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#f3f2ed;--white:#fbfaf7;--ink:#17201d;--muted:#727b75;--line:#d9dcd5;
+ --green:#416858;--green2:#dce7df;--blue:#dfe7ed;--gold:#d5b878;
+ --serif:Georgia,"Times New Roman",serif;--sans:"DM Sans",sans-serif;--display:"Manrope",sans-serif;--mono:"DM Mono",monospace;
+ --max:1240px
 }
-
-
-
-.project-card-link:focus,
-.project-card-link:active,
-.project-card-link:hover {
-  outline: none;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:#c9d9ce;color:#17201d}
+.wrap{width:min(var(--max),calc(100% - 72px));margin:auto}
+.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;background:rgba(243,242,237,.9);backdrop-filter:blur(16px);z-index:30}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.logo{font:800 19px var(--display);letter-spacing:-1.5px}.logo i{color:var(--green);font-style:normal}
+.links{display:flex;align-items:center;gap:clamp(18px,3vw,38px);font-size:12px;color:#59645e}
+.links a{transition:color .2s}.links a:hover{color:var(--green)}
+.links .contact-link{border:1px solid #aeb8b0;padding:10px 14px;color:var(--ink)}
+.menu{display:none;border:0;background:none;font-size:22px}
+.hero{padding:clamp(66px,9vw,116px) 0 74px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:7%;align-items:end}
+.kicker,.eyebrow{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.hero h1{font:700 clamp(66px,10.7vw,142px)/.83 var(--display);letter-spacing:-.105em;margin:30px 0 27px;max-width:850px}
+.hero h1 span{font:700 .94em/.9 var(--display);letter-spacing:-.105em;color:var(--green)}
+.hero-line{display:flex;align-items:center;gap:14px;margin:0 0 23px;color:#56615b;font-size:clamp(13px,1.5vw,17px)}
+.hero-line:before{content:"";width:38px;height:1px;background:var(--green)}
+.intro{font-size:15px;line-height:1.8;color:#68716b;max-width:500px;margin:0}
+.hero-side{padding:0 0 8px}
+.availability{display:inline-flex;align-items:center;gap:9px;border:1px solid #cbd5cc;border-radius:30px;padding:8px 12px;font:10px var(--mono);color:var(--green);margin-bottom:38px}
+.availability:before{content:"";width:7px;height:7px;border-radius:50%;background:#70977d;box-shadow:0 0 0 4px #e0e9e1}
+.hero-note{font:italic 22px/1.35 var(--serif);max-width:310px;color:#45554b}
+.hero-note em{color:var(--green)}
+.hero-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:78px;padding-top:18px;border-top:1px solid var(--line)}
+.hero-bottom small{font:10px var(--mono);color:var(--muted);letter-spacing:.06em}
+.scroll-cue{display:flex;align-items:center;gap:10px;font:10px var(--mono);color:var(--green)}
+.scroll-cue span{font-size:17px}
+.section{padding:92px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;margin-bottom:38px}
+.section-title{font:600 clamp(33px,5vw,58px)/1 var(--display);letter-spacing:-.075em;margin:10px 0 0}
+.section-aside{max-width:280px;color:var(--muted);font-size:12px;line-height:1.7;margin:5px 0 0}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:start}
+.about-big{font:400 clamp(25px,3.3vw,39px)/1.3 var(--serif);letter-spacing:-.035em;max-width:600px;margin:0}
+.about-big span{color:var(--green);font-style:italic}
+.about-right{padding-top:5px}
+.about-right p{color:#66716a;font-size:13px;line-height:1.85;margin:0 0 24px;max-width:470px}
+.fact-row{display:grid;grid-template-columns:115px 1fr;border-top:1px solid var(--line);padding:12px 0;font-size:11px}
+.fact-row:last-child{border-bottom:1px solid var(--line)}
+.fact-row span{font:10px var(--mono);color:var(--muted);text-transform:uppercase}
+.fact-row strong{font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:62px;background:var(--green);color:#f7f7f1;padding:25px 30px}
+.stat{padding:8px 25px;border-left:1px solid rgba(255,255,255,.2)}
+.stat:first-child{border:0;padding-left:0}
+.stat strong{display:block;font:600 30px var(--display);letter-spacing:-.06em}
+.stat span{font:10px var(--mono);color:#c6d4ca;text-transform:uppercase;letter-spacing:.07em}
+.work{background:#e9eae4}
+.work .section{border:0}
+.work .section-head{margin-bottom:42px}
+.project-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.project{background:var(--white);border:1px solid #dce0d8;min-height:330px;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.project:hover{transform:translateY(-4px);box-shadow:0 15px 35px #1a2a1d0d}
+.project.featured{grid-column:1/-1;min-height:385px;display:grid;grid-template-columns:1.05fr .95fr}
+.project-copy{padding:28px 30px;display:flex;flex-direction:column;align-items:flex-start;position:relative;z-index:2}
+.project-top{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:34px}
+.project-no{font:10px var(--mono);color:#78827b;letter-spacing:.1em}
+.project-type{font:9px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--green);border:1px solid #c8d5ca;padding:6px 8px}
+.project h3{font:600 clamp(25px,3vw,37px)/1.05 var(--display);letter-spacing:-.065em;margin:0 0 12px;max-width:470px}
+.project p{font-size:12px;line-height:1.75;color:#6c756f;max-width:450px;margin:0 0 20px}
+.project-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pill{background:#edf0eb;color:#526258;padding:6px 8px;font:9px var(--mono)}
+.project-link{display:inline-flex;gap:9px;align-items:center;margin-top:23px;font-size:11px;font-weight:700;color:var(--green);cursor:pointer;background:none;border:0;padding:0}
+.project-link span{font-size:16px;transition:transform .2s}.project-link:hover span{transform:translate(3px,-3px)}
+.project-art{min-height:100%;position:relative;overflow:hidden;background:#dce8df}
+.art-label{position:absolute;left:25px;top:23px;font:9px var(--mono);letter-spacing:.1em;color:#4f6d59}
+.art-window{position:absolute;width:70%;height:64%;left:15%;top:20%;background:#f7f7f0;border:1px solid #b7c9bb;box-shadow:18px 18px 0 #bfd0c2;transform:rotate(-4deg);padding:18px}
+.art-window .bar{display:flex;gap:5px;border-bottom:1px solid #d6dfd7;padding-bottom:10px}
+.art-window .bar i{width:5px;height:5px;background:#91a998;border-radius:50%}
+.art-lines{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}
+.art-lines b{height:38px;background:#e5ece5;display:block}
+.art-lines b:first-child{grid-column:span 2;height:57px;background:#d5e2d7}
+.art-lines b:last-child{background:#d9e3eb}
+.art-stamp{position:absolute;right:12%;bottom:12%;width:68px;height:68px;border:1px solid #52745e;border-radius:50%;display:grid;place-items:center;color:#52745e;font:9px var(--mono);text-align:center;transform:rotate(12deg);background:#e7eee7}
+.project.small{min-height:320px}
+.art-network{background:#dfe7ed;min-height:135px;position:relative;overflow:hidden}
+.art-network:before{content:"";position:absolute;width:220px;height:220px;border:1px solid #9aabb9;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 35px #dfe7ed,0 0 0 36px #aabac5,0 0 0 75px #dfe7ed,0 0 0 76px #aabac5}
+.node{position:absolute;width:9px;height:9px;background:#56778b;border-radius:50%;box-shadow:0 0 0 5px #dfe7ed}
+.node.n1{left:27%;top:27%}.node.n2{left:68%;top:33%}.node.n3{left:49%;top:72%}.node.n4{left:79%;top:70%}
+.art-usb{background:#e9e4d8;min-height:135px;display:grid;place-items:center;position:relative}
+.usb-card{width:120px;height:75px;background:#f7f5ef;border:1px solid #bcb7a9;display:flex;align-items:center;justify-content:center;gap:9px;transform:rotate(-8deg);box-shadow:10px 10px 0 #d7d0c0}
+.usb-card:before{content:"";width:24px;height:15px;border:2px solid #6f7b70;border-radius:2px}
+.usb-card span{font:9px var(--mono);color:#687269}
+.mini-copy{padding:23px 25px 25px;display:flex;flex-direction:column;flex:1}
+.mini-copy .project-top{margin-bottom:22px}
+.mini-copy h3{font-size:25px}
+.mini-copy p{margin-bottom:16px}
+.mini-copy .project-link{margin-top:18px}
+.experience-list{border-top:1px solid var(--ink)}
+.experience{display:grid;grid-template-columns:170px minmax(0,1fr) 150px;gap:28px;padding:25px 0;border-bottom:1px solid var(--line);align-items:start}
+.exp-date{font:10px var(--mono);color:var(--muted);padding-top:5px}
+.exp-role{font:600 19px var(--display);letter-spacing:-.04em;margin:0 0 4px}
+.exp-org{font-size:11px;color:var(--green);font-weight:600}
+.exp-points{margin:12px 0 0;padding:0;list-style:none;color:#68716b;font-size:11px;line-height:1.7;max-width:600px}
+.exp-points li{padding-left:14px;position:relative;margin:4px 0}
+.exp-points li:before{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:#7c9a85;left:0;top:8px}
+.exp-tag{font:9px var(--mono);text-transform:uppercase;color:#6d796f;text-align:right}
+.credentials{background:#e7e9e4}
+.credential-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d1d7d0;border:1px solid #d1d7d0}
+.credential{background:#f5f5f0;padding:22px;min-height:130px}
+.credential .c-type{font:9px var(--mono);color:var(--green);text-transform:uppercase;letter-spacing:.1em}
+.credential h3{font:600 16px/1.3 var(--display);letter-spacing:-.03em;margin:16px 0 5px}
+.credential p{font-size:10px;color:var(--muted);margin:0}
+.skills-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.skill{font-size:10px;color:#526258;border:1px solid #c5d0c6;padding:8px 10px;background:#f5f6f1}
+.contact{background:#18251f;color:#f6f5ef;padding:80px 0 58px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.contact h2{font:600 clamp(42px,7vw,82px)/.95 var(--display);letter-spacing:-.09em;margin:20px 0 0;max-width:650px}
+.contact h2 span{font:italic 400 .9em var(--serif);color:#a9c5b0}
+.contact-right p{font-size:12px;line-height:1.8;color:#b8c4bb;max-width:370px}
+.contact-email{display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid #82988a;padding:12px 0;font-size:14px;color:#fff}
+.socials{display:flex;gap:22px;margin-top:25px;font:10px var(--mono);color:#b8c4bb}
+.socials a:hover{color:#fff}
+.footer{background:#18251f;color:#91a096;border-top:1px solid #34443a;padding:17px 0;font:9px var(--mono)}
+.footer-inner{display:flex;justify-content:space-between;gap:15px}
+.modal-backdrop{position:fixed;inset:0;background:#101b16b8;display:none;align-items:center;justify-content:center;padding:22px;z-index:80}
+.modal-backdrop.open{display:flex}
+.modal{width:min(650px,100%);max-height:85vh;overflow:auto;background:var(--white);padding:34px;position:relative}
+.modal-close{position:absolute;right:20px;top:17px;border:0;background:none;font-size:24px;cursor:pointer}
+.modal .eyebrow{margin-bottom:18px}
+.modal h3{font:600 34px var(--display);letter-spacing:-.06em;margin:0 35px 15px 0}
+.modal p,.modal li{font-size:13px;line-height:1.8;color:#657068}
+.modal ul{padding-left:18px}
+@media(max-width:800px){
+ .wrap{width:calc(100% - 40px)}.hero-grid{grid-template-columns:1fr;gap:38px}.hero-side{padding:0}.availability{margin-bottom:18px}
+ .hero-note{font-size:19px}.hero-bottom{margin-top:50px}.about-layout{grid-template-columns:1fr;gap:30px}
+ .project.featured{grid-template-columns:1fr}.project-art{min-height:250px;grid-row:1}.project-copy{min-height:320px}
+ .experience{grid-template-columns:1fr 110px;gap:8px 20px}.exp-date{grid-column:1/-1}.exp-main{grid-column:1}.exp-tag{grid-column:2;grid-row:2}
+ .credential-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr;gap:28px}
 }
-
-.project-card {
-  text-decoration: none;     /* removes underline */
-  border: none;              /* removes bottom borders */
-  outline: none;             /* removes focus ring */
-  box-shadow: none;          /* removes any shadows */
-  color: inherit;            /* ensures text isn't blue */
+@media(max-width:540px){
+ .top{height:64px}.links a:not(.contact-link){display:none}.menu{display:block}.links .contact-link{padding:8px 10px}
+ .hero{padding-top:67px}.hero h1{font-size:clamp(62px,18vw,92px)}.hero-bottom{align-items:flex-start;gap:20px}
+ .section{padding:65px 0}.section-head{display:block}.section-aside{margin-top:14px}
+ .stats{grid-template-columns:1fr;padding:18px 22px}.stat{border:0;border-top:1px solid #ffffff30;padding:14px 0}.stat:first-child{border:0}
+ .project-list{grid-template-columns:1fr}.project.featured{grid-column:auto}.project.small{min-height:0}
+ .credential-grid{grid-template-columns:1fr}.credential{min-height:110px}
+ .experience{grid-template-columns:1fr}.exp-tag{grid-column:1;grid-row:auto;text-align:left}.exp-main{grid-column:1}
+ .contact{padding:65px 0 45px}.footer-inner{display:block}.footer-inner span{display:block;margin:5px 0}
 }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
-.project-card-link {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-
-.project-card-link {
-  text-decoration: none;
-  color: inherit;
-}
-
-.project-card-link:focus,
-.project-card-link:active,
-.project-card-link:hover {
-  outline: none;
-}
-
-
-        }
-    </style>
+/* Version 3 refinements */
+.exp-summary{font:italic 16px/1.55 Georgia,serif;color:#46574c;max-width:690px;margin:15px 0 18px}
+.exp-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-top:8px;max-width:760px}
+.exp-detail-grid b{font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
+.exp-detail-grid p{font-size:11px;line-height:1.7;color:#68716b;margin:5px 0 0}
+.exp-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.exp-tools span{font:9px var(--mono);padding:6px 8px;background:#edf0eb;color:#536459;border:1px solid #dce3db}
+.practice-strip{background:#1d2b24;color:#f6f5ef;padding:68px 0}
+.practice-inner{display:grid;grid-template-columns:.9fr 1.1fr;gap:8%;align-items:start}
+.practice-strip .eyebrow{color:#a9c5b0}
+.practice-strip h2{font:600 clamp(29px,4vw,45px)/1.1 var(--display);letter-spacing:-.065em;margin:17px 0 0}
+.practice-strip h2 em{font:italic 400 .95em Georgia,serif;color:#a9c5b0}
+.practice-items{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.practice-items div{border-top:1px solid #526257;padding-top:12px}
+.practice-items span{font:9px var(--mono);color:#a9c5b0;display:block;margin-bottom:12px}
+.practice-items b{font:600 13px var(--display)}
+.practice-items p{font-size:11px;line-height:1.7;color:#b6c2b9;margin:7px 0 0}
+.project.featured .project-copy{padding:36px 38px}
+.project.featured .project-art{min-height:385px}
+.project.small .mini-copy{padding:27px 28px 29px}
+.project.small h3{max-width:430px}
+.project.small p{max-width:420px}
+.credential{position:relative}
+.toolset{background:#f3f2ed}
+.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tool-card{background:#fbfaf7;border:1px solid #d9dcd5;padding:25px 27px;min-height:220px}
+.tool-index{font:9px var(--mono);letter-spacing:.1em;color:var(--green)}
+.tool-card h3{font:600 21px var(--display);letter-spacing:-.045em;margin:19px 0 8px}
+.tool-card p{font-size:11px;line-height:1.75;color:#68716b;max-width:420px;margin:0 0 20px}
+.tool-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tool-tags span{font:9px var(--mono);padding:7px 9px;background:#edf0eb;color:#526258;border:1px solid #dce3db}
+.credential a{display:inline-flex;margin-top:13px;font:9px var(--mono);color:var(--green);border-bottom:1px solid #9eb2a2;padding-bottom:3px}
+@media(max-width:800px){.practice-inner{grid-template-columns:1fr;gap:30px}.exp-detail-grid{gap:12px 18px}.tool-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.exp-detail-grid{grid-template-columns:1fr}.practice-items{grid-template-columns:1fr}.project.featured .project-copy{padding:27px 25px}}
+\n</style>
 </head>
 <body>
-    <!-- Cyberpunk Terminal Loader -->
-    <div class="loader" id="loader">
-        <div class="terminal-header">
-            <h2>SYSTEM INITIALIZATION</h2>
-            <p>Hareem_Khan.exe loading...</p>
-        </div>
-        <div class="terminal-loader">
-            <div class="terminal-progress"></div>
-        </div>
-        <div class="terminal-text">
-            <p>> Initializing cybersecurity protocols...</p>
-            <p>> Loading portfolio subsystems...</p>
-            <p>> Establishing secure connection...</p>
-        </div>
-    </div>
-
-    <!-- Matrix Rain Background -->
-    <canvas id="matrix-rain" class="matrix-rain"></canvas>
-
-    <!-- Main Container -->
-    <div class="container">
-        <!-- Cyberpunk Navigation -->
-        <nav class="cyber-nav">
-            <div class="nav-links">
-                <a href="#hero" class="nav-link active" data-section="hero">
-                    <i class="fas fa-home"></i>
-                    <span class="nav-tooltip">Home</span>
-                </a>
-                <a href="#about" class="nav-link" data-section="about">
-                    <i class="fas fa-user-secret"></i>
-                    <span class="nav-tooltip">About</span>
-                </a>
-                <a href="#experience" class="nav-link" data-section="experience">
-                    <i class="fas fa-briefcase"></i>
-                    <span class="nav-tooltip">Experience</span>
-                </a>
-                <a href="#projects" class="nav-link" data-section="projects">
-                    <i class="fas fa-code"></i>
-                    <span class="nav-tooltip">Projects</span>
-                </a>
-                <a href="#contact" class="nav-link" data-section="contact">
-                    <i class="fas fa-terminal"></i>
-                    <span class="nav-tooltip">Contact</span>
-                </a>
-            </div>
-        </nav>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Hero Section -->
-            <section id="hero" class="active">
-                <div class="hero-content">
-                    <p class="hero-subtitle">> Hello, my name is</p>
-                    <h1 class="hero-title">Hareem Khan.</h1>
-                    <h2 class="hero-title">I build secure digital systems.</h2>
-                    <p class="hero-description">
-                        I'm a cybersecurity student focused on developing robust security solutions 
-                        and penetration testing enterprise systems. Currently studying at NED University 
-                        with a 3.63/4.0 CGPA and ranked in the top 7% on TryHackMe.
-                    </p>
-                    <a href="#projects" class="cyber-button">View My Work</a>
-                </div>
-            </section>
-
-            <!-- About Section -->
-            <section id="about">
-                <div class="section-header">
-                    <span class="section-number">01.</span>
-                    <h2 class="section-title">About Me</h2>
-                </div>
-                <div class="about-grid">
-                    <div class="about-text">
-                        <p>
-                            Hello! I'm Hareem, a cybersecurity enthusiast with a passion for both offensive 
-                            and defensive security. My journey in cybersecurity began when I first discovered 
-                            ethical hacking and penetration testing, and I've been hooked ever since.
-                        </p>
-                        <p>
-                            I specialize in building secure systems and identifying vulnerabilities before 
-                            malicious actors can exploit them. My approach combines technical skills with 
-                            creative problem-solving to develop innovative security solutions.
-                        </p>
-                        <p>
-                            Here are a few technologies I've been working with recently:
-                        </p>
-                        <div class="skills-list">
-                            <div class="skill-item">Kali Linux</div>
-                            <div class="skill-item">Wazuh SIEM</div>
-                            <div class="skill-item">Python</div>
-                            <div class="skill-item">Network Security</div>
-                            <div class="skill-item">Penetration Testing</div>
-                            <div class="skill-item">Digital Forensics</div>
-                        </div>
-                    </div>
-                    <div class="terminal-window">
-                        <div class="terminal-header-bar">
-                            <div class="terminal-dots">
-                                <div class="terminal-dot red"></div>
-                                <div class="terminal-dot yellow"></div>
-                                <div class="terminal-dot green"></div>
-                            </div>
-                            <div class="terminal-title">security_terminal — bash — 80x24</div>
-                        </div>
-                        <div class="terminal-content">
-                            <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-command">whoami</span></div>
-                            <div class="terminal-line terminal-output">hareem_khan - cybersecurity_student</div>
-                            <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-command">cat skills.txt</span></div>
-                            <div class="terminal-line terminal-output">pentesting | threat_hunting | incident_response</div>
-                            <div class="terminal-line terminal-output">vulnerability_assessment | security_automation</div>
-                            <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-command">nmap --top-ports 5</span></div>
-                            <div class="terminal-line terminal-output">22/ssh | 80/http | 443/https | 3306/mysql | 8080/http-proxy</div>
-                            <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-command">./ctf_achievements.sh</span></div>
-                            <div class="terminal-line terminal-output">TryHackMe Top 7% | Trend Micro XDR CTF Participant</div>
-                            <div class="terminal-line terminal-output">Ignite Nationwide Cyber Hackathon 2024</div>
-                            <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-command">_</span></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Experience Section -->
-            <section id="experience">
-                <div class="section-header">
-                    <span class="section-number">02.</span>
-                    <h2 class="section-title">Where I've Worked</h2>
-                </div>
-                <div class="experience-tabs">
-                    <button class="tab-button active" data-tab="nccs">NCCS-NED</button>
-                    <button class="tab-button" data-tab="ctf">CTF Competitions</button>
-                </div>
-                <div id="nccs" class="tab-content active">
-                    <h3 class="job-title">Cybersecurity Researcher</h3>
-                    <span class="job-company">@ NCCS-NED</span>
-                    <p class="job-date">2023 - Present</p>
-                    <div class="job-description">
-                        <p>
-                            Conducted advanced cybersecurity research and developed enterprise security solutions:
-                        </p>
-                        <ul>
-                    <li>Conducted vulnerability assessments and penetration tests on various systems</li>
-                    <li>Built functional cybersecurity labs simulating enterprise environments with Wazuh SIEM, Kali Linux, and custom vulnerable VMs</li>
-                    <li>Simulated attacks including port scanning, OS fingerprinting, and network mapping</li>
-                    <li>Conducted exploitation techniques like phishing, drive-by downloads, and software vulnerabilities</li>
-                    <li>Implemented malware deployment including RAT simulation and obfuscated PowerShell reverse shells</li>
-                    <li>Practiced lateral movement techniques like Pass-the-Hash attacks and credential dumping</li>
-                    <li>Performed defense evasion methods including disabling security tools and using LOLBins</li>
-                    <li>Simulated data exfiltration via DNS tunnelling and external server transfers</li>
-                    <li>Created persistence mechanisms like scheduled tasks and registry modifications</li>
-                        </ul>
-                    </div>
-                </div>
-                <div id="ctf" class="tab-content">
-                    <h3 class="job-title">CTF Competitor</h3>
-                    <span class="job-company">@ Various Platforms</span>
-                    <p class="job-date">2023 - 2024</p>
-                    <div class="job-description">
-                        <p>
-                            Participated in numerous cybersecurity competitions, honing my skills in real-world scenarios:
-                        </p>
-                        <ul>
-                            <li>Trend Micro XDR CTF (2023, 2024): Solved complex threat detection challenges using real incident data</li>
-                            <li>Ignite Nationwide Cyber Hackathon (2024): Qualified for onsite rounds, solving time-bound exploitation challenges</li>
-                            <li>Ranked in top 10% in multiple national cybersecurity competitions</li>
-                            <li>Specialized in network analysis, steganography, and incident response challenges</li>
-                            <li>Collaborated with teams to solve complex security puzzles under time pressure</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-<section id="projects">
-  <div class="section-header">
-    <span class="section-number">03.</span>
-    <h2 class="section-title">Things I've Built</h2>
+<header class="top">
+ <div class="wrap nav">
+  <a class="logo" href="#home" aria-label="Hareem Khan home">HK<i>.</i></a>
+  <nav class="links" aria-label="Main navigation">
+   <a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#toolkit">Toolkit</a><a class="contact-link" href="#contact">Let's connect ↗</a>
+  </nav>
+ </div>
+</header>
+<main id="home">
+<section class="hero">
+ <div class="wrap">
+  <div class="hero-grid">
+   <div>
+    <div class="kicker">Portfolio / 2026 — 2027</div>
+    <h1>Hareem<br><span>Khan.</span></h1>
+    <div class="hero-line">Information Security · GRC · Cybersecurity</div>
+    <p class="intro">I work at the intersection of security, systems and people — bringing a technical foundation to information security assessment, governance and risk.</p>
+   </div>
+   <aside class="hero-side">
+    <div class="availability">BASED IN KARACHI, PAKISTAN</div>
+    <div class="hero-note">A thoughtful approach to <em>safer systems</em> and stronger security practices.</div>
+   </aside>
   </div>
-  <div class="projects-grid">
-    <!-- Project 1 -->
-    <a href="https://github.com/HareemKH/KEYLOGGER101" target="_blank" rel="noopener noreferrer" class="project-card-link">
-        
-      <div class="project-card">
-        <div class="project-header"> 
-          <h3 class="project-title">CommandSpy — Real Time Input Logger</h3>
-          <div class="project-links"><i class="fab fa-github"></i></div>
-        </div>
-        <div class="project-description">
-          Python-based keylogger with suspicious command detection, comprehensive logging, and real‑time alerting capabilities.
-        </div>
-
-        <div class="project-tech">
-          <span class="tech-item">Python</span>
-          <span class="tech-item">Security</span>
-          <span class="tech-item">Monitoring</span>
-          <span class="tech-item">Logging</span>
-          <span class="tech-item">Spy-ware</span>
-        </div>
-      </div>
-    </a>
-
-    <!-- Project 2 -->
-    <a href="https://github.com/HareemKH/CampusNav" target="_blank" rel="noopener noreferrer" class="project-card-link">
-      <div class="project-card">
-        <div class="project-header">
-          <h3 class="project-title">CampusNav — Because Who Needs a Tour Guide?</h3>
-          <div class="project-links"><i class="fab fa-github"></i></div>
-        </div>
-        <div class="project-description">
-          Campus navigation system designed to help students and visitors find their way around university facilities.
-        </div>
-        <div class="project-tech">
-
-          <span class="tech-item">Mapping</span>
-          <span class="tech-item">Dijkstra Algorithm </span>
-          <span class="tech-item">Navigation</span>
-          <span class="tech-item">C++</span>
-        </div>
-      </div>
-    </a>
-
-    <!-- Project 3 -->
-    <a href="https://hareemkh.github.io/Crime360-Your-Survillence-Dashboard/" target="_blank" rel="noopener noreferrer" class="project-card-link">
-      <div class="project-card">
-        <div class="project-featured">Featured</div>
-        <div class="project-header">
-          <h3 class="project-title">Crime 360 - Not Your Average Survillence Dashboard </h3>
-          <div class="project-links"><i class="fab fa-github"></i></div>
-        </div>
-        <div class="project-description">
-          Crime monitoring dashboard with mock CCTV, location mapping (Leaflet.js), and API-driven insights styled with Bootstrap.
-        </div>
-        <div class="project-tech">
-          <span class="tech-item">MySQL</span>
-          <span class="tech-item">Database Design</span>
-          <span class="tech-item">ER Diagrams</span>
-         
-        </div>
-      </div>
-    </a>
-  </div>
+  <div class="hero-bottom"><small>BS COMPUTER SCIENCE · NEDUET · CLASS OF 2027</small><a class="scroll-cue" href="#work">DISCOVER MY WORK <span>↓</span></a></div>
+ </div>
 </section>
 
-            <!-- Contact Section -->
-            <section id="contact">
-                <div class="section-header">
-                    <span class="section-number">04.</span>
-                    <h2 class="section-title">Get In Touch</h2>
-                </div>
-                <div class="contact-content">
-                    <h3 class="contact-title">Let's Talk Security</h3>
+<section id="about" class="section">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">01 / A LITTLE ABOUT ME</div><h2 class="section-title">The person<br>behind the work.</h2></div><p class="section-aside">Computer Science undergraduate specialising in Cybersecurity at NED University of Engineering & Technology.</p></div>
+  <div class="about-layout">
+   <p class="about-big">I’m interested in how organisations turn security requirements into <span>meaningful, practical controls.</span></p>
+   <div class="about-right">
+    <p>My experience spans information security in a regulated banking environment, ISO/IEC 27001-aligned assessment, security monitoring and technical project work. I’m particularly drawn to GRC and information security roles that value careful analysis, clear documentation and collaboration.</p>
+    <div class="fact-row"><span>Education</span><strong>BS Computer Science · Cybersecurity</strong></div>
+    <div class="fact-row"><span>University</span><strong>NEDUET, Karachi</strong></div>
+    <div class="fact-row"><span>Graduation</span><strong>Expected 2027</strong></div>
+   </div>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong>3.709</strong><span>CGPA / 4.00</span></div>
+   <div class="stat"><strong>02</strong><span>Cybersecurity internships · 2025–26</span></div>
+   <div class="stat"><strong>01</strong><span>Best FYP award · Cybersecurity</span></div>
+  </div>
+ </div>
+</section>
 
-    <p class="contact-description">
-        I focus on defense strategies, threat detection, and overall blue/purple team operations. 
-        I don’t do red team work or penetration testing—but I stay sharp on how attacks work so I can build smarter defenses.
-        <br><br>
-        If you're working on something cybersecurity-related and want to collaborate, share knowledge, or just exchange ideas—feel free to reach out. 
-        I'm always up for meaningful, professional conversations. <strong>Respect and relevance are non-negotiable.</strong>
-    </p>
-
-
-
-                    <a href="https://mail.google.com/mail/u/1/?view=cm&fs=1&to=hareemkhan.ned@gmail.com&tf=1
-" class="contact-email">hareemkhan.ned@gmail.com</a>
-
-                  
-
-                </div>
-            </section>
-
-            <!-- Footer -->
-            <footer class="cyber-footer">
-                <div class="footer-links">
-                    <a href="https://github.com/HareemKH" class="footer-link"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/hareemkhanned/" class="footer-link"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://medium.com/@hareemkhanNED" class="footer-link"><i class="fab fa-medium"></i></a>
-                   
-                </div>
-                <div class="footer-credit">
-                    <p>Designed & Built by <span class="highlight">Hareem Khan</span></p>
-                </div>
-            </footer>
-        </main>
+<div class="work" id="work"><section class="section">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">02 / SELECTED WORK</div><h2 class="section-title">A few things<br>I’ve worked on.</h2></div><p class="section-aside">Three substantial pieces of work across applied machine learning, authorised security assessment and endpoint security research. Select a project to see the problem, approach and my contribution.</p></div>
+  <div class="project-list">
+   <article class="project featured">
+    <div class="project-copy">
+     <div class="project-top"><span class="project-no">01 — FEATURED PROJECT</span><span class="project-type">Award winner · 2026</span></div>
+     <h3>SafeNetix</h3>
+     <p>An Android-based child-safety platform designed to identify online threats and grooming patterns across English, Urdu, Roman Urdu and mixed-language conversations. I led the machine-learning workstream and technical documentation.</p>
+     <div class="project-meta"><span class="pill">Machine learning</span><span class="pill">Python</span><span class="pill">Scikit-learn</span><span class="pill">Android</span></div>
+     <button class="project-link" data-project="safenetix">Explore the project <span>↗</span></button>
     </div>
+    <div class="project-art" aria-label="Abstract illustration of a conversation safety dashboard">
+     <div class="art-label">SAFETY / LANGUAGE / DETECTION</div>
+     <div class="art-window"><div class="bar"><i></i><i></i><i></i></div><div class="art-lines"><b></b><b></b><b></b><b></b><b></b></div></div>
+     <div class="art-stamp">BEST FYP<br>CYBERSECURITY<br>2026</div>
+    </div>
+   </article>
+   <article class="project small">
+    <div class="art-network"><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i><i class="node n4"></i></div>
+    <div class="mini-copy">
+     <div class="project-top"><span class="project-no">02 — SECURITY ASSESSMENT</span><span class="project-type">VDP scope</span></div>
+     <h3>Web & Network Security Assessment</h3>
+     <p>A permission-based Bugcrowd VDP assessment: scope and Rules of Engagement, passive reconnaissance, service discovery, vulnerability scanning and structured reporting.</p>
+     <div class="project-meta"><span class="pill">Nmap</span><span class="pill">Nessus</span><span class="pill">OpenVAS</span><span class="pill">Nuclei</span></div>
+     <button class="project-link" data-project="assessment">Explore the project <span>↗</span></button>
+    </div>
+   </article>
+   <article class="project small">
+    <div class="art-usb"><div class="usb-card"><span>HID / TELEMETRY</span></div></div>
+    <div class="mini-copy">
+     <div class="project-top"><span class="project-no">03 — SECURITY LAB</span><span class="project-type">Controlled lab</span></div>
+     <h3>USB HID & Endpoint Telemetry</h3>
+     <p>A three-component isolated lab using a DigiSpark HID device, Windows endpoint and Kali Linux. The work examined USB-initiated activity and the endpoint telemetry defenders can monitor.</p>
+     <div class="project-meta"><span class="pill">DigiSpark</span><span class="pill">PowerShell</span><span class="pill">Kali Linux</span></div>
+     <button class="project-link" data-project="endpoint">Explore the project <span>↗</span></button>
+    </div>
+   </article>
+  </div>
+ </div>
+</section></div>
 
-    <script>
-        // Remove loader after 3 seconds
-        setTimeout(() => {
-            document.getElementById('loader').style.display = 'none';
-        }, 3000);
+<section class="section" id="experience">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">03 / EXPERIENCE</div><h2 class="section-title">Where I’ve<br>made a contribution.</h2></div><p class="section-aside">Two cybersecurity internships, alongside a separate information security assessment leadership project.</p></div>
+  <div class="experience-list">
+   <article class="experience">
+    <div class="exp-date">JUL — AUG 2026<br><br><span class="eyebrow">01 / INDUSTRY</span></div>
+    <div class="exp-main">
+     <h3 class="exp-role">Information Security Intern</h3><div class="exp-org">Meezan Bank Limited · Karachi</div>
+     <p class="exp-summary">Information security exposure within a regulated banking environment, connecting compliance expectations with operational processes and technical systems.</p>
+     <div class="exp-detail-grid">
+      <div><b>GRC & compliance</b><p>Mapped applicable security and compliance requirements against ISO/IEC 27001, PCI DSS and State Bank of Pakistan cybersecurity guidelines.</p></div>
+      <div><b>Operational security</b><p>Examined banking portals, staff and access-management practices, policy implementation and customer-verification workflows to understand how controls operate in practice.</p></div>
+      <div><b>Banking systems</b><p>Gained practical exposure to Temenos T24, CRM, KYC, biometric verification and digital banking security processes.</p></div>
+      <div><b>Technical exposure</b><p>Independently conducted reconnaissance of public-facing infrastructure and performed assigned red-team activities within the authorised internship scope.</p></div>
+     </div>
+     <div class="exp-tools"><span>ISO/IEC 27001</span><span>PCI DSS</span><span>SBP Guidelines</span><span>Temenos T24</span><span>KYC</span><span>Reconnaissance</span></div>
+    </div><div class="exp-tag">Banking<br>Information Security</div>
+   </article>
+   <article class="experience">
+    <div class="exp-date">SEP — DEC 2025<br><br><span class="eyebrow">02 / TEAM LEAD</span></div>
+    <div class="exp-main">
+     <h3 class="exp-role">Information Security Assessment Team Lead</h3><div class="exp-org">Civil Engineering Department · NEDUET</div>
+     <p class="exp-summary">Led a four-member team conducting an ISO/IEC 27001-aligned assessment of departmental laboratories and IT infrastructure.</p>
+     <div class="exp-detail-grid">
+      <div><b>Assessment planning</b><p>Developed control-oriented assessment questionnaires to structure the review around information security practices and infrastructure.</p></div>
+      <div><b>Stakeholder interviews</b><p>Interviewed departmental personnel about infrastructure, server maintenance, security practices and information handling.</p></div>
+      <div><b>Control inspection</b><p>Inspected physical and technical controls, including access management, CCTV coverage and USB/Ethernet port protection.</p></div>
+      <div><b>Evidence & reporting</b><p>Collected evidence, documented observations and consolidated control gaps with improvement recommendations in a report for departmental review.</p></div>
+     </div>
+     <div class="exp-tools"><span>ISO/IEC 27001</span><span>Control Assessment</span><span>Evidence Collection</span><span>Risk & Recommendations</span><span>Team Leadership</span></div>
+    </div><div class="exp-tag">Academic<br>Assessment</div>
+   </article>
+   <article class="experience">
+    <div class="exp-date">JUN — OCT 2025<br><br><span class="eyebrow">03 / TECHNICAL</span></div>
+    <div class="exp-main">
+     <h3 class="exp-role">Cybersecurity Intern</h3><div class="exp-org">National Centre for Cyber Security · NED University</div>
+     <p class="exp-summary">Hands-on security exercises spanning SIEM, application security, vulnerability assessment and reconnaissance in controlled environments.</p>
+     <div class="exp-detail-grid">
+      <div><b>Security monitoring</b><p>Completed 12 Wazuh proof-of-concept exercises exploring security monitoring and SIEM capabilities.</p></div>
+      <div><b>Application security</b><p>Assessed application and source-code security using SonarQube and Snyk.</p></div>
+      <div><b>Vulnerability assessment</b><p>Performed network and web vulnerability scanning with Nessus and Nikto.</p></div>
+      <div><b>Reconnaissance</b><p>Conducted intelligence-gathering exercises, including OSINT and controlled social-engineering simulations.</p></div>
+     </div>
+     <div class="exp-tools"><span>Wazuh SIEM</span><span>SonarQube</span><span>Snyk</span><span>Nessus</span><span>Nikto</span><span>OSINT</span></div>
+    </div><div class="exp-tag">Cybersecurity<br>Internship</div>
+   </article>
+  </div>
+ </div>
+</section>
 
-        // Matrix Rain Effect
-        const canvas = document.getElementById('matrix-rain');
-        const ctx = canvas.getContext('2d');
-        
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        
-        const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
-        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        const nums = '0123456789';
-        const symbols = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~';
-        
-        const alphabet = katakana + latin + nums + symbols;
-        
-        const fontSize = 16;
-        const columns = canvas.width / fontSize;
-        
-        const rainDrops = [];
-        
-        for (let x = 0; x < columns; x++) {
-            rainDrops[x] = 1;
-        }
-        
-        const draw = () => {
-            ctx.fillStyle = 'rgba(10, 25, 47, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            
-            ctx.fillStyle = '#00f0ff';
-            ctx.font = fontSize + 'px monospace';
-            
-            for (let i = 0; i < rainDrops.length; i++) {
-                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
-                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
-                
-                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    rainDrops[i] = 0;
-                }
-                rainDrops[i]++;
-            }
-        };
-        
-        setInterval(draw, 30);
-        
-        // Navigation and Section Handling
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.nav-link');
-        
-        window.addEventListener('scroll', () => {
-            let current = '';
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                
-                if (pageYOffset >= sectionTop - 300) {
-                    current = section.getAttribute('id');
-                }
-            });
-            
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('data-section') === current) {
-                    link.classList.add('active');
-                }
-            });
-        });
-        
-        // Tab Switching
-        const tabButtons = document.querySelectorAll('.tab-button');
-        const tabContents = document.querySelectorAll('.tab-content');
-        
-        tabButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const tabId = button.getAttribute('data-tab');
-                
-                tabButtons.forEach(btn => btn.classList.remove('active'));
-                tabContents.forEach(content => content.classList.remove('active'));
-                
-                button.classList.add('active');
-                document.getElementById(tabId).classList.add('active');
-            });
-        });
-        
-        // Smooth Scrolling for Navigation
-        navLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = link.getAttribute('href');
-                const targetSection = document.querySelector(targetId);
-                
-                window.scrollTo({
-                    top: targetSection.offsetTop,
-                    behavior: 'smooth'
-                });
-                
-                navLinks.forEach(navLink => navLink.classList.remove('active'));
-                link.classList.add('active');
-            });
-        });
-        
-        // Animate sections when they come into view
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.1 });
-        
-        sections.forEach(section => {
-            observer.observe(section);
-        });
-    </script>
-</body>
-</html>
+<div class="credentials" id="credentials"><section class="section">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">04 / CREDENTIALS</div><h2 class="section-title">Learning in<br>practice.</h2></div><p class="section-aside">Certifications, structured learning and the technical foundations I continue to build on.</p></div>
+  <div class="credential-grid">
+   <article class="credential"><div class="c-type">ISC2 · JUL 2026</div><h3>Certified in Cybersecurity (CC)</h3><p>Professional certification</p><a href="https://www.isc2.org/certifications/cc" target="_blank" rel="noopener">Certification details ↗</a></article>
+   <article class="credential"><div class="c-type">HUAWEI · JUN 2026</div><h3>HCIA — Datacom</h3><p>Professional certification</p><a href="https://e.huawei.com/en/talent/cert" target="_blank" rel="noopener">Certification details ↗</a></article>
+   <article class="credential"><div class="c-type">GOOGLE · AUG 2025</div><h3>Cybersecurity Professional Certificate</h3><p>Professional certificate</p><a href="https://www.coursera.org/professional-certificates/google-cybersecurity" target="_blank" rel="noopener">Programme details ↗</a></article>
+   <article class="credential"><div class="c-type">SECURITY BLUE TEAM · JUN 2024</div><h3>Blue Team Junior Analyst Pathway</h3><p>Training pathway</p><a href="https://securityblue.team/" target="_blank" rel="noopener">Provider website ↗</a></article>
+   <article class="credential"><div class="c-type">TRYHACKME · 2025</div><h3>Top 6% globally</h3><p>Cyber Security 101 & Pre-Security paths</p><a href="https://tryhackme.com/" target="_blank" rel="noopener">Platform ↗</a></article>
+   <article class="credential"><div class="c-type">SCHOLARSHIPS</div><h3>Tech Valley & Great Future Olympiad</h3><p>Scholarship recognition</p></article>
+  </div>
+  </div></section></div>
+
+<section class="section toolset" id="toolkit">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">05 / TECHNICAL TOOLKIT</div><h2 class="section-title">Tools with<br>a purpose.</h2></div><p class="section-aside">A practical toolkit across governance, security assessment, monitoring and technical implementation — grouped by the work each supports.</p></div>
+  <div class="tool-grid">
+   <article class="tool-card"><div class="tool-index">01 / GOVERNANCE & CONTROL</div><h3>GRC and security standards</h3><p>Frameworks and control references used to assess security practices, map requirements and document gaps.</p><div class="tool-tags"><span>ISO/IEC 27001</span><span>PCI DSS</span><span>SBP Cybersecurity Guidelines</span></div></article>
+   <article class="tool-card"><div class="tool-index">02 / ASSESSMENT</div><h3>Network and web security</h3><p>Tools used in authorised reconnaissance, service discovery and vulnerability assessment.</p><div class="tool-tags"><span>Nmap / NSE</span><span>Nessus</span><span>OpenVAS</span><span>Nikto</span><span>Nuclei</span><span>Wireshark</span><span>theHarvester</span><span>Recon-ng</span></div></article>
+   <article class="tool-card"><div class="tool-index">03 / MONITORING & APPSEC</div><h3>Detection and code analysis</h3><p>Exposure to security monitoring exercises, application analysis and source-code security checks.</p><div class="tool-tags"><span>Wazuh SIEM</span><span>SonarQube</span><span>Snyk</span></div></article>
+   <article class="tool-card"><div class="tool-index">04 / TECHNICAL FOUNDATIONS</div><h3>Languages and environments</h3><p>Technical foundations applied across academic projects, controlled labs and security work.</p><div class="tool-tags"><span>Python</span><span>SQL</span><span>MySQL</span><span>Linux</span><span>Windows</span><span>Kali Linux</span><span>PowerShell</span><span>Git</span><span>scikit-learn</span></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap contact-grid">
+  <div><div class="eyebrow" style="color:#a9c5b0">06 / GET IN TOUCH</div><h2>Have something<br>in <span>mind?</span></h2></div>
+  <div class="contact-right"><p>I’m interested in opportunities in information security, governance, risk and compliance. I’d be glad to connect.</p><a class="contact-email" href="mailto:hareemkhan.ned@gmail.com">hareemkhan.ned@gmail.com ↗</a><div class="socials"><a href="https://www.linkedin.com/in/hareemkhanned/" target="_blank" rel="noopener">LINKEDIN ↗</a><a href="https://github.com/HareemKH" target="_blank" rel="noopener">GITHUB ↗</a><a href="https://medium.com/@hareemkhanNED" target="_blank" rel="noopener">MEDIUM ↗</a></div></div>
+ </div>
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>© 2026 HAREEM KHAN</span><span>BUILT WITH INTENTION · KARACHI, PAKISTAN</span></div></footer>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+ <div class="modal"><button class="modal-close" aria-label="Close project details">×</button><div class="eyebrow" id="modal-kicker">PROJECT DETAILS</div><h3 id="modal-title"></h3><div id="modal-body"></div></div>
+</div>
+<script>
+const details={
+ safenetix:{kicker:"01 / FEATURED PROJECT · TECHFEST 2026",title:"SafeNetix",body:`<p><strong>Intelligent Multilingual Platform for Online Child Safety and Grooming Risk Detection.</strong></p><p>SafeNetix is an Android-based platform designed to identify potential child-safety threats and grooming patterns in English, Urdu, Roman Urdu and mixed-language conversations.</p><p><strong>My role — Team Lead, Machine Learning & Technical Documentation</strong></p><ul><li>Led the ML workstream and evaluated text classifiers using character-level TF-IDF and Logistic Regression.</li><li>Worked on SAFE, ABUSIVE and THREAT classification, Gemini integration and fallback evaluation.</li><li>Led documentation covering system architecture, ML methodology, evaluation findings and implementation.</li></ul><p><strong>Recognition:</strong> Best FYP Award in Cybersecurity, TechFest 2026.</p>`},
+ assessment:{kicker:"02 / AUTHORISED SECURITY ASSESSMENT",title:"Web & Network Security Assessment",body:`<p>An authorised assessment conducted under a defined Bugcrowd Vulnerability Disclosure Program scope.</p><ul><li>Defined the assessment scope and Rules of Engagement.</li><li>Performed passive reconnaissance using Google dorking, theHarvester, DNS enumeration and Recon-ng.</li><li>Conducted active scanning and service discovery using Nmap/NSE, Nessus, OpenVAS, Nikto and Nuclei.</li><li>Documented methodology, observations and security implications.</li></ul><p><strong>Focus:</strong> structured, permission-based assessment and clear reporting.</p>`},
+ endpoint:{kicker:"03 / CONTROLLED SECURITY LAB",title:"USB HID & Endpoint Telemetry",body:`<p>An isolated three-component lab using a DigiSpark HID device, a Windows endpoint and Kali Linux.</p><ul><li>Explored USB HID attack simulation in a controlled environment.</li><li>Used a PowerShell script to collect structured endpoint information.</li><li>Identified defensive monitoring points related to unfamiliar HID devices and endpoint activity.</li></ul><p><strong>Focus:</strong> understanding endpoint signals that can support defensive visibility.</p>`}
+};
+const modal=document.getElementById('modal');
+document.querySelectorAll('[data-project]').forEach(btn=>btn.addEventListener('click',()=>{
+ const d=details[btn.dataset.project];document.getElementById('modal-kicker').textContent=d.kicker;
+ document.getElementById('modal-title').textContent=d.title;document.getElementById('modal-body').innerHTML=d.body;
+ modal.classList.add('open');document.body.style.overflow='hidden';
+}));
+function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+document.querySelector('.modal-close').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body></html>
